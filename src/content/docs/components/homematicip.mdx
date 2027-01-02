@@ -683,9 +683,9 @@ The log then shows what the device was sent and what it answered, such as its ne
 > anything that controls heating, water or gas. If an answer is lost, the board sends the command again, so it can have
 > its effect twice.
 
-- **message** (**Required**, string, [templatable](/automations/templates/)): The command, which starts with `86`. In
-  YAML it needs quotes, such as `"86090204c8"`. The board replaces the second byte, here `09`, with its own number.
-  Anything that is no command is not sent.
+- **message** (**Required**, string, [templatable](/automations/templates/)): The command, whose first byte is `86`,
+  `06`, `46` or `c6`. In YAML it needs quotes, such as `"86090204c8"`. The board always sends it with `86` and replaces
+  the second byte, here `09`, with its own number. Anything that is no command is not sent.
 - **id** (*Optional*, [ID](/guides/configuration-types/#id)): The ID of the device. Required if there is more than one.
 
 Wait for the answer before you send the next command, as it replaces one that was not sent yet.
